@@ -1,0 +1,18 @@
+/*
+ * Custom styles for replit-saas-starter
+ *
+ * Almost all styling is handled by Tailwind CDN classes in the EJS templates.
+ * This file exists for the few things that Tailwind utility classes can't
+ * express cleanly, and as the right place to add your brand overrides.
+ */
+
+/* Smooth focus transitions system-wide */
+*:focus-visible {
+  outline: 2px solid #6366f1; /* indigo-500 */
+  outline-offset: 2px;
+}
+
+/* Remove the default blue highlight on mobile tap */
+* {
+  -webkit-tap-highlight-color: transparent;
+}

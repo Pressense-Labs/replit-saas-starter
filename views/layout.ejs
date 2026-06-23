@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title + ' — Sample SaaS' : 'Sample SaaS' %></title>
+
+  <!-- Tailwind via CDN. For production builds, replace with a proper
+       PostCSS/Tailwind CLI build step to tree-shake unused classes. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-gray-50 text-gray-900">
+
+  <!-- Navigation -->
+  <header class="bg-white border-b border-gray-200">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-indigo-600">Sample SaaS</a>
+      <nav class="flex items-center gap-6 text-sm font-medium text-gray-600">
+        <% if (user) { %>
+          <span class="text-gray-400"><%= user.email %></span>
+          <a href="/dashboard" class="hover:text-indigo-600 transition-colors">Dashboard</a>
+          <form action="/logout" method="POST" class="inline">
+            <button type="submit" class="hover:text-red-500 transition-colors">Sign out</button>
+          </form>
+        <% } else { %>
+          <a href="/login" class="hover:text-indigo-600 transition-colors">Log in</a>
+          <a href="/signup" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">Get started</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page content injected here -->
+  <main class="flex-1">
+    <%- body %>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 bg-white mt-auto">
+    <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-gray-400">
+      <span>Sample SaaS — built on the replit-saas-starter template</span>
+      <span>
+        Powered by
+        <a href="https://pressense.co?utm_source=replit-saas-starter"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="text-indigo-500 hover:text-indigo-700 transition-colors font-medium">Pressense</a>
+      </span>
+    </div>
+  </footer>
+
+</body>
+</html>
